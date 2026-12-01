@@ -20,6 +20,7 @@ import java.util.regex.Pattern
 android {
 
     compileSdk 34
+    buildToolsVersion '34.0.0'
 
     signingConfigs {
         release {
