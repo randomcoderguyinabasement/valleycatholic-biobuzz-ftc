@@ -71,6 +71,8 @@ public class LM1_Auto extends LinearOpMode {
             FR.setPower(.25);
             BL.setPower(.25);
             BR.setPower(.25);
+            sleep(500);
+            ;
             telemetry.addData("Status", "Running");
             telemetry.update();
 
