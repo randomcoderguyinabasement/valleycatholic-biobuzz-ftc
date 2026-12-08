@@ -51,7 +51,7 @@ public class BiobuzzLM2 extends OpMode {
     /* Declare OpMode members. */
 
      private DcMotor FL, FR, BL, BR, Intake, Outake, Midtake, Turn;
-     private boolean a,b,c,e,d,f,g,h,i,j,k,l;
+     private boolean a,b,c,e,d,f,g,h,i,j,k,l, dpad;
      private Limelight3A limelight;
      private double xDegree;
     private double number;
@@ -159,10 +159,10 @@ public class BiobuzzLM2 extends OpMode {
                  brPower /= max;
              }
  
-             FL.setPower(-flPower);
-             FR.setPower(-frPower);
-             BL.setPower(-blPower);
-             BR.setPower(-brPower);
+             //FL.setPower(-flPower);
+             //FR.setPower(-frPower);
+             //BL.setPower(-blPower);
+             //BR.setPower(-brPower);
              
              c=gamepad2.cross;
             if(c&&!b){
@@ -197,13 +197,15 @@ public class BiobuzzLM2 extends OpMode {
             
             if(gamepad2.dpadDownWasPressed()){
                 Outake.setPower(0);
-
+                dpad=false;
             }
             if(gamepad2.dpadUpWasPressed()){
-                if(number==43){
-                    if(xDegree<=5&&xDegree>=5){
+                dpad=true;}
+            if(dpad) {
+                if (number == 43) {
+                    if (xDegree <= 5 && xDegree >= 5) {
                         Outake.setPower(.65);
-                    } else if (xDegree<5) {
+                    } else if (xDegree < 5) {
                         Turn.setPower(.25);
                         try {
                             wait(5);
@@ -211,7 +213,7 @@ public class BiobuzzLM2 extends OpMode {
                             throw new RuntimeException(ex);
                         }
 
-                    }else if (xDegree>5) {
+                    } else if (xDegree > 5) {
 
                         Turn.setPower(-.25);
                         try {
@@ -223,8 +225,9 @@ public class BiobuzzLM2 extends OpMode {
                     }
                     Turn.setPower(0);
                 }
-
             }
+
+
             if(gamepad2.dpadLeftWasPressed()){
                 Outake.setPower(.5);
             }
