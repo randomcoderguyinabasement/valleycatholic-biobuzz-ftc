@@ -71,6 +71,15 @@ public class Autobad extends OpMode {
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
+        FL.setPower(1);
+        BR.setPower(1);
+        FR.setPower(-1);
+        BL.setPower(-1);
+        try {
+            wait(20);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
         FL.setPower(0);
         BR.setPower(0);
         FR.setPower(0);

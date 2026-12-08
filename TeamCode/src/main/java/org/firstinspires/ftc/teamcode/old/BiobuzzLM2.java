@@ -101,6 +101,12 @@ public class BiobuzzLM2 extends OpMode {
         BL.setDirection(DcMotor.Direction.REVERSE);
         LLStatus status = limelight.getStatus();
         LLResult result = limelight.getLatestResult();
+        telemetry.addData("Name", "%s",
+                status.getName());
+        telemetry.addData("LL", "Temp: %.1fC, CPU: %.1f%%, FPS: %d",
+                status.getTemp(), status.getCpu(),(int)status.getFps());
+        telemetry.addData("Pipeline", "Index: %d, Type: %s",
+                status.getPipelineIndex(), status.getPipelineType());
         if (result.isValid()) {
             // Access general information
             Pose3D botpose = result.getBotpose();
@@ -159,10 +165,10 @@ public class BiobuzzLM2 extends OpMode {
                  brPower /= max;
              }
  
-             //FL.setPower(-flPower);
-             //FR.setPower(-frPower);
-             //BL.setPower(-blPower);
-             //BR.setPower(-brPower);
+             FL.setPower(-flPower);
+             FR.setPower(-frPower);
+             BL.setPower(-blPower);
+             BR.setPower(-brPower);
              
              c=gamepad2.cross;
             if(c&&!b){
@@ -203,9 +209,9 @@ public class BiobuzzLM2 extends OpMode {
                 dpad=true;}
             if(dpad) {
                 if (number == 43) {
-                    if (xDegree <= 5 && xDegree >= 5) {
+                    if (xDegree <= 5 && xDegree >= -5) {
                         Outake.setPower(.65);
-                    } else if (xDegree < 5) {
+                    } else if (xDegree < -5) {
                         Turn.setPower(.25);
                         try {
                             wait(5);
