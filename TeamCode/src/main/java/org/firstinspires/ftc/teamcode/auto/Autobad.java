@@ -17,10 +17,12 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import java.util.List;
 
 import com.qualcomm.hardware.limelightvision.LLResultTypes;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 @Autonomous
 public class Autobad extends OpMode {
     private DcMotor FR,FL,BR,BL,Outake, Intake, Turn, Midtake;
+    private ElapsedTime timer = new ElapsedTime();
 
     @Override
     public void init() {
@@ -28,7 +30,7 @@ public class Autobad extends OpMode {
         FL = hardwareMap.get(DcMotor.class, "FL");
         BL = hardwareMap.get(DcMotor.class, "BR");
         BR = hardwareMap.get(DcMotor.class, "BR");
-        Outake =hardwareMap.get(DcMotor.class, "outake");
+        Outake =hardwareMap.get(DcMotor.class, "Outake");
         Intake =hardwareMap.get(DcMotor.class, "Intake");
         Turn =hardwareMap.get(DcMotor.class, "Turn");
         Midtake =hardwareMap.get(DcMotor.class, "Midtake");
@@ -42,44 +44,32 @@ public class Autobad extends OpMode {
     }
     @Override
     public void start() {
+        timer.reset();
+        while(timer.seconds()<5){
         Outake.setPower(1);
         Midtake.setPower(1);
-        Intake.setPower(1);
-        try {
-            wait(500);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        Intake.setPower(1);}
         Outake.setPower(0);
         Midtake.setPower(0);
         Intake.setPower(0);
+        timer.reset();
+        while(timer.seconds()<5){
         FR.setPower(.25);
         BR.setPower(.25);
         BL.setPower(.25);
-        FL.setPower(.25);
-        try {
-            wait(500);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        FL.setPower(.25);}
+        timer.reset();
+        while(timer.seconds()<5){
         FL.setPower(-1);
         BR.setPower(-1);
         FR.setPower(1);
-        BL.setPower(1);
-        try {
-            wait(500);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        BL.setPower(1);}
+        timer.reset();
+        while(timer.seconds()<5){
         FL.setPower(1);
         BR.setPower(1);
         FR.setPower(-1);
-        BL.setPower(-1);
-        try {
-            wait(20);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        BL.setPower(-1);}
         FL.setPower(0);
         BR.setPower(0);
         FR.setPower(0);
