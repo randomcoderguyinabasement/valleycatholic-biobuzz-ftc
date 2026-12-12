@@ -39,6 +39,7 @@ public class onmotor extends OpMode {
 
     private DcMotor FL;
     private DcMotor FR;
+    private DcMotor BL;
     
     @Override
     public void init() {
@@ -71,6 +72,16 @@ public class onmotor extends OpMode {
     FL.setPower(gamepad1.left_stick_y);
     FR = hardwareMap.get(DcMotor.class, "FR");
     FR.setPower(gamepad1.right_stick_y);
+    BL=hardwareMap.get(DcMotor.class, "BL");
+    if(gamepad1.crossWasPressed()){
+        BL.setPower(1);
+    }
+        if(gamepad1.squareWasPressed()){
+            BL.setPower(-1);
+        }
+        if(gamepad1.triangleWasPressed()){
+            BL.setPower(0);
+        }
    
     
 

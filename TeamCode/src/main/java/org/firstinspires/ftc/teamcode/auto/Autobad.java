@@ -45,31 +45,39 @@ public class Autobad extends OpMode {
     @Override
     public void start() {
         timer.reset();
-        while(timer.seconds()<5){
+        while(timer.seconds()<5)
+        {
         Outake.setPower(1);
         Midtake.setPower(1);
-        Intake.setPower(1);}
+        Intake.setPower(1);
+        }
         Outake.setPower(0);
         Midtake.setPower(0);
         Intake.setPower(0);
         timer.reset();
-        while(timer.seconds()<5){
+        while(timer.seconds()<5)
+        {
         FR.setPower(.25);
         BR.setPower(.25);
         BL.setPower(.25);
-        FL.setPower(.25);}
+        FL.setPower(.25);
+        }
         timer.reset();
-        while(timer.seconds()<5){
+        while(timer.seconds()<5)
+        {
         FL.setPower(-1);
         BR.setPower(-1);
         FR.setPower(1);
-        BL.setPower(1);}
+        BL.setPower(1);
+        }
         timer.reset();
-        while(timer.seconds()<5){
+        while(timer.seconds()<5)
+        {
         FL.setPower(1);
         BR.setPower(1);
         FR.setPower(-1);
-        BL.setPower(-1);}
+        BL.setPower(-1);
+        }
         FL.setPower(0);
         BR.setPower(0);
         FR.setPower(0);
